@@ -1,0 +1,42 @@
+app:
+  name: "rag-pipeline"
+  environment: "dev"
+  log_level: "INFO"
+  log_dir: "logs"
+  data_dir: "artifacts/data"
+
+llm:
+  provider: "ollama"
+  model: "gemma3:4b"
+  base_url: "http://localhost:11434"
+  temperature: 0.1
+  max_tokens: 1024
+  timeout_seconds: 120
+  streaming: true
+
+embedding:
+  provider: "huggingface"
+  model: "sentence-transformers/all-mpnet-base-v2"
+  batch_size: 32
+
+vector_store:
+  provider: "chroma"
+  persist_directory: "artifacts/chroma"
+  collection_name: "rag_documents"
+  distance_metric: "cosine"
+
+retrieval:
+  top_k: 5
+  visible_top_chunks: 3
+  score_threshold: 0.2
+
+chunking:
+  strategy: "recursive_character"
+  chunk_size: 500
+  chunk_overlap: 100
+
+ingestion:
+  source_type: "pdf"
+  supported_extensions:
+    - ".pdf"
+  recursive: true
